@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "author": "Smart Arrosage IoT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 150, "left": 300, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -38.1,
+      "left": 109.8,
+      "attrs": { "temperature": "10", "humidity": "25" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -20.5,
+      "left": 259,
+      "attrs": { "label": "Humidite Sol" }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -73.6,
+      "left": 690.6,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rain",
+      "top": 54.2,
+      "left": 710.4,
+      "attrs": { "color": "blue", "label": "Pluie" }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 496,
+      "left": 888.8,
+      "attrs": { "pins": "i2c", "i2cAddress": "0x27" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 240.2, "left": 777.6, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_pompe",
+      "top": 351.6,
+      "left": 579.8,
+      "attrs": { "color": "red", "label": "Pompe" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 442,
+      "left": 574,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_status",
+      "top": 351.6,
+      "left": 637.4,
+      "attrs": { "color": "green", "label": "Status" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 442,
+      "left": 640,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:GND.1", "dht1:GND", "black", [ "v-170", "h-164" ] ],
+    [ "esp:3V3",   "dht1:VCC", "red",   [ "v-194", "h-194" ] ],
+    [ "esp:15",    "dht1:SDA", "green", [ "v-114", "h-208" ] ],
+
+    [ "esp:GND.2", "pot1:GND", "black",  [ "v-172", "h-52" ] ],
+    [ "esp:3V3",   "pot1:VCC", "green",  [ "v-196", "h-34" ] ],
+    [ "esp:34",    "pot1:SIG", "orange", [ "v-136", "h-18" ] ],
+
+    [ "esp:5V",    "pir1:VCC", "red",    [ "h118", "v-220", "h216" ] ],
+    [ "esp:GND.1", "pir1:GND", "black",  [ "h102", "v-200", "h230" ] ],
+    [ "esp:13",    "pir1:OUT", "purple", [ "h520", "v-180" ] ],
+
+    [ "esp:GND.1", "btn_rain:1.l", "black", [ "h540", "v-130" ] ],
+    [ "esp:14",    "btn_rain:2.r", "blue", [ "h530", "v-96"  ] ],
+
+    [ "esp:GND.1", "lcd1:GND", "black",  [ "v380", "h-290", "v0" ] ],
+    [ "esp:VIN",   "lcd1:VCC", "red",    [ "v400", "h-270", "v0" ] ],
+    [ "esp:D21",   "lcd1:SDA", "yellow", [ "v360", "h-250", "v0" ] ],
+    [ "esp:D22",   "lcd1:SCL", "cyan",   [ "v340", "h-230", "v0" ] ],
+
+    [ "esp:26",    "relay1:IN",  "orange", [ "h190", "v48" ] ],
+    [ "esp:5V",    "relay1:VCC", "red",    [ "h180", "v24" ] ],
+    [ "esp:GND.1", "relay1:GND", "violet", [ "h158", "v14" ] ],
+
+    [ "esp:27",       "led_pompe:A", "red",   [ "h186", "v114" ] ],
+    [ "led_pompe:C",  "r1:1",        "red",   [ "v24" ] ],
+    [ "r1:2",         "esp:GND.1",   "black", [ "v20", "h-232" ] ],
+
+    [ "esp:25",       "led_status:A", "green", [ "h244", "v108" ] ],
+    [ "led_status:C", "r2:1",         "green", [ "v24" ] ],
+    [ "r2:2",         "esp:GND.1",    "black", [ "v20", "h-280" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}
